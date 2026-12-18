@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rekindle · Stone to Silicon | Talha Arda Can</title>
+<meta name="description" content="Explore Rekindle, a mobile civilization game by Talha Arda Can. See the Unity alpha and how simulations inform its economy.">
+<link rel="icon" href="assets/g-fire.png"><link rel="stylesheet" href="style.css">
+<header><nav><a class="brand" href="#game"><img src="assets/g-fire.png" alt="">Rekindle</a><a href="#game">Game</a><a href="#engineering">Engineering</a><a href="#developer">Developer</a><a class="external" href="https://www.linkedin.com/in/talha-arda-can-b312a2209/">LinkedIn ↗</a></nav></header>
+<main>
+<section id="game">
+<div class="intro"><small><i></i>Alpha in development</small>
+<h1>Rekindle</h1><div class="sub">Stone to Silicon</div>
+<p>Start with a campfire. Guide a village through the Stone and Bronze Ages as you assign workers, trade for scarce metals and discover new technologies.</p>
+<div class="actions"><button id="open">View screenshots <span>↗</span></button><a href="#engineering">Engineering ↓</a></div>
+<div class="stack">Unity 6 <b>✦</b> C# <b>✦</b> Android <b>✦</b> Idle strategy</div></div>
+<div class="gallery"><div class="phones"><img class="rear" alt="" src="assets/Mine.png"><button id="zoom" aria-label="Enlarge current screenshot"><img class="front" src="assets/Ring.png" alt="The village beside the river"></button></div>
+<div class="controls"><button aria-label="Previous screen">←</button><output>01 / 03 · The village</output><button aria-label="Next screen">→</button></div></div>
+</section>
+<section id="engineering"><small>Engineering</small><h2>Inside the simulation</h2>
+<div class="grid">
+<article><img src="assets/g-house.png" alt=""><h3>Game data</h3><p>Unity loads buildings, recipes and research costs from JSON. I can change what a workshop consumes without rewriting the C# that runs production.</p></article>
+<article><img src="assets/g-hammer.png" alt=""><h3>Economy testing</h3><p>Automated players run through the same progression with different strategies. Fixed random seeds let me replay a run and compare where each player gets stuck.</p></article>
+<article><img src="assets/g-bronze.png" alt=""><h3>Save compatibility</h3><p>When I adjusted bonuses for repeat playthroughs, I checked that progress and rewards survived the update. All 74 targeted Unity EditMode tests passed in that run.</p></article>
+</div>
+<div class="case"><div><small>Balance study · Bronze Age</small><h2>Why did the furnace stop?</h2>
+<p>The first batch had enough tin. Later batches ran short. I tested two play styles across three seeds and found that planning metal reserves reduced time spent waiting for tin in both groups.</p>
+<p>Finishing the age sooner was less predictable, so I kept the existing production rates.</p></div>
+<div class="chart"><h3>Time waiting for tin alone</h3><p>Regular play style · Mean active minutes across three simulated runs per strategy</p>
+Early furnace <strong>36.0 min</strong><div></div>
+Early furnace + extra worker <strong>34.5 min</strong><div></div>
+Early furnace + reserves <strong>14.9 min</strong><div></div></div></div>
+</section>
+<section id="developer"><small>Independent developer</small><h2>Talha Arda Can</h2><p>I’m building Rekindle in Unity and C#, from the rules that govern a village to the tests that check its economy. I’m interested in game engineering roles where I can work on gameplay systems and mobile experiences.</p><a class="external" href="https://www.linkedin.com/in/talha-arda-can-b312a2209/">Connect on LinkedIn ↗</a></section>
+</main><footer>© Talha Arda Can · Rekindle is in alpha. Game source code is private.</footer>
+<dialog aria-label="Alpha screenshots"><form method="dialog"><button aria-label="Close">×</button></form><img id="large" alt=""><div class="controls"><button aria-label="Previous screen">←</button><output></output><button aria-label="Next screen">→</button></div></dialog>
+<script>
+const shots=[['Ring','The village'],['Mine','Deep mine'],['Council','Village council']];
+let index=0;
+const get=s=>document.querySelector(s), modal=get('dialog');
+function show(n){
+ index=(n+3)%3;
+ for(const img of [get('.front'),get('#large')]){
+ img.src='assets/'+shots[index][0]+'.png';img.alt=shots[index][1]}
+ get('.rear').src='assets/'+shots[(index+1)%3][0]+'.png';
+ document.querySelectorAll('output').forEach(o=>o.textContent='0'+(index+1)+' / 03 · '+shots[index][1])
+}
+document.querySelectorAll('.controls').forEach(c=>{
+ c.firstElementChild.onclick=()=>show(index-1);c.lastElementChild.onclick=()=>show(index+1)
+});
+get('#open').onclick=get('#zoom').onclick=()=>modal.showModal();
+modal.onclick=e=>{if(e.target===modal)modal.close()};
+document.addEventListener('keydown',e=>{if(modal.open||get('.phones').getBoundingClientRect().bottom>0){
+if(e.key==='ArrowRight')show(index+1);if(e.key==='ArrowLeft')show(index-1)}});
+show(0)
+</script></html>
