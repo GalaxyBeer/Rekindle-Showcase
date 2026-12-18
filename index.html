@@ -3,22 +3,53 @@
 <title>Rekindle · Stone to Silicon | Talha Arda Can</title>
 <meta name="description" content="Explore Rekindle, a mobile civilization game by Talha Arda Can. See the Unity alpha and how simulations inform its economy.">
 <link rel="icon" href="assets/g-fire.png"><link rel="stylesheet" href="style.css">
-<header><nav><a class="brand" href="#game"><img src="assets/g-fire.png" alt="">Rekindle</a><a href="#game">Game</a><a href="#engineering">Engineering</a><a href="#developer">Developer</a><a class="external" href="https://www.linkedin.com/in/talha-arda-can-b312a2209/">LinkedIn ↗</a></nav></header>
+<header><nav><a class="brand" href="#game"><img src="assets/g-fire.png" alt="">Rekindle</a><a href="#volumes">Volumes</a><a href="#engineering">Engineering</a><a href="#developer">Developer</a><a class="external" href="https://www.linkedin.com/in/talha-arda-can-b312a2209/">LinkedIn ↗</a></nav></header>
 <main>
 <section id="game">
 <div class="intro"><small><i></i>Alpha in development</small>
 <h1>Rekindle</h1><div class="sub">Stone to Silicon</div>
-<p>Start with a campfire. Guide a village through the Stone and Bronze Ages as you assign workers, trade for scarce metals and discover new technologies.</p>
-<div class="actions"><button id="open">View screenshots <span>↗</span></button><a href="#engineering">Engineering ↓</a></div>
+<p>Grow a campfire settlement into a city, then lead its people across the river to harness water power and mine for iron.</p>
+<div class="actions"><button id="open">View screenshots <span>↗</span></button><a href="#volumes">Explore volumes ↓</a></div>
 <div class="stack">Unity 6 <b>✦</b> C# <b>✦</b> Android <b>✦</b> Idle strategy</div></div>
-<div class="gallery"><div class="phones"><img class="rear" alt="" src="assets/Mine.png"><button id="zoom" aria-label="Enlarge current screenshot"><img class="front" src="assets/Ring.png" alt="The village beside the river"></button></div>
-<div class="controls"><button aria-label="Previous screen">←</button><output>01 / 03 · The village</output><button aria-label="Next screen">→</button></div></div>
+<div class="gallery"><div class="phones"><img class="rear" alt="" src="assets/Ring.png"><button id="zoom" aria-label="Enlarge current screenshot"><img class="front" src="assets/BronzeOne.png" alt="The village beside the river"></button></div>
+<div class="controls"><button aria-label="Previous screen">←</button><output>I · Bronze Age</output><button aria-label="Next screen">→</button></div></div>
 </section>
-<section id="engineering"><small>Engineering</small><h2>Inside the simulation</h2>
+<section id="volumes">
+<small>The game</small><h2>One community, two volumes</h2>
+<p class="lead">Rekindle is an idle civilization game for Android. You decide who gathers food, who builds and who can spare time to learn. Each discovery adds a new choice to a village that keeps working while you’re away.</p>
+<div class="grid loop">
+<article><img src="assets/g-house.png" alt=""><h3>Settle</h3><p>Tap to gather supplies, then give villagers jobs. Another pair of hands in the fields means one fewer at the workshop.</p></article>
+<article><img src="assets/g-hammer.png" alt=""><h3>Discover</h3><p>Follow the Book through chapters of research. Unlock farming, weaving and metallurgy, then build the workshops those skills need.</p></article>
+<article><img src="assets/g-bronze.png" alt=""><h3>Prepare</h3><p>Fill stores before winter. Fields stop producing and homes need wood for heat. Check the return report to see which supplies ran out of storage space.</p></article>
+</div>
+<p class="note">Alpha gallery · Unity captures with sample settlements and Turkish UI. Select any image to enlarge it.</p>
+<div class="chapter" id="first"><small>Volume I &nbsp; / &nbsp; 01</small><h2>From campfire to city</h2>
+<p class="lead">Four chapters take the village from stone tools to permanent homes, trade and writing. To cast bronze, you need copper and tin at the same time. A busy furnace depends on what your caravans bring back.</p>
+<div class="strip">
+<figure><button data-shot="0"><img src="assets/CampOne.png" alt="Campfire by the cave with villagers gathering berries"></button><figcaption><h3>The first fire</h3><p>Food and stone are close to camp. Hunting, cooking and shelter turn short gathering trips into a permanent settlement.</p></figcaption></figure>
+<figure><button data-shot="1"><img src="assets/BronzeOne.png" alt="Bronze Age settlement with irrigated fields and a kiln"></button><figcaption><h3>A working village</h3><p>Farms feed the growing population. Clay becomes bricks and pottery, while copper and tin feed the next generation of tools.</p></figcaption></figure>
+<figure><button data-shot="2"><img src="assets/ChiefOne.png" alt="Chief profile with experience and six attributes"></button><figcaption><h3>The chief</h3><p>Spend experience points across six attributes. The chief’s development carries into the next volume, even as the settlement changes.</p></figcaption></figure>
+</div></div>
+<aside><small>Between volumes</small><h3>Who crosses the river first?</h3><p>A small group goes ahead. Other villagers wait for room in the valley. The old houses stay behind, so temporary tents cover gaps in housing while the pioneers rebuild.</p></aside>
+<div class="chapter" id="second"><small>Volume II &nbsp; / &nbsp; 02</small><h2>Life in the river valley</h2>
+<p class="lead">The river gives the community a new source of power. Water wheels drive mills, saws and bellows. Below ground, crews work toward deeper deposits and the iron needed for new tools.</p>
+<div class="strip">
+<figure><button data-shot="3"><img src="assets/Ring.png" alt="River valley with houses around a central square"></button><figcaption><h3>The valley</h3><p>Build stone houses and expand work centers as families arrive. A bridge connects the two banks and opens space for the settlement to grow.</p></figcaption></figure>
+<figure><button data-shot="4"><img src="assets/Mine.png" alt="Underground mine with three work levels and drainage progress"></button><figcaption><h3>Deep mining</h3><p>Split a crew between the quarry, ore vein and deep gallery. Drainage competes for workers who could be bringing ore to the surface today.</p></figcaption></figure>
+<figure><button data-shot="5"><img src="assets/Council.png" alt="Council projects with construction progress and resource costs"></button><figcaption><h3>The council</h3><p>Choose a shared project and plan its materials. A kitchen, a nursery and a mine pier each change what the community can produce.</p></figcaption></figure>
+</div></div>
+</section>
+<section id="engineering"><small>Engineering · Unity 6 / C#</small><h2>How the village runs</h2>
+<p class="lead">The game separates the rules of the world from the player’s current settlement. That lets automated tests run the same economy as the playable game without drawing a village.</p>
 <div class="grid">
-<article><img src="assets/g-house.png" alt=""><h3>Game data</h3><p>Unity loads buildings, recipes and research costs from JSON. I can change what a workshop consumes without rewriting the C# that runs production.</p></article>
-<article><img src="assets/g-hammer.png" alt=""><h3>Economy testing</h3><p>Automated players run through the same progression with different strategies. Fixed random seeds let me replay a run and compare where each player gets stuck.</p></article>
-<article><img src="assets/g-bronze.png" alt=""><h3>Save compatibility</h3><p>When I adjusted bonuses for repeat playthroughs, I checked that progress and rewards survived the update. All 74 targeted Unity EditMode tests passed in that run.</p></article>
+<article><small>01 · Content</small><h3>Defining a volume</h3><p>JSON describes jobs, recipes, buildings and research prerequisites. Volume I defines 33 research nodes and 20 jobs. Volume II supplies its own rules for water power and mining.</p></article>
+<article><small>02 · Simulation</small><h3>Updating the village</h3><p>C# tracks stock, assignments and seasonal time. A cold village slows down, but gathering food and firewood stays productive so players can recover.</p></article>
+<article><small>03 · Interface</small><h3>Showing the result</h3><p>Unity UI Toolkit renders panels for the mine, council and chief. The village view reflects construction and worker assignments, so progress is visible beyond the resource counters.</p></article>
+</div>
+<div class="notes">
+<details open><summary>Offline progress and storage limits</summary><p>The simulation distinguishes elapsed time from the time eligible for production. The return report tracks gains, research completed and output lost when stores filled up. A player can use that last figure to decide whether to expand storage before leaving again.</p></details>
+<details><summary>Moving a save between volumes</summary><p>The transfer builds a new settlement from the previous one. It retains the chief’s experience and attributes, maps old jobs to the new work centers and checks housing capacity for the arriving group. A separate backup preserves the first volume.</p></details>
+<details><summary>Recovering progress after an interrupted write</summary><p>The save system checks temporary and backup files as well as the primary save. It verifies backup copies and tracks whether a recovery occurred. After changes to repeat-play bonuses, all 74 targeted Unity EditMode tests passed, including checks for saved progress and earned rewards.</p></details>
 </div>
 <div class="case"><div><small>Balance study · Bronze Age</small><h2>Why did the furnace stop?</h2>
 <p>The first batch had enough tin. Later batches ran short. I tested two play styles across three seeds and found that planning metal reserves reduced time spent waiting for tin in both groups.</p>
@@ -32,22 +63,22 @@ Early furnace + reserves <strong>14.9 min</strong><div></div></div></div>
 </main><footer>© Talha Arda Can · Rekindle is in alpha. Game source code is private.</footer>
 <dialog aria-label="Alpha screenshots"><form method="dialog"><button aria-label="Close">×</button></form><img id="large" alt=""><div class="controls"><button aria-label="Previous screen">←</button><output></output><button aria-label="Next screen">→</button></div></dialog>
 <script>
-const shots=[['Ring','The village'],['Mine','Deep mine'],['Council','Village council']];
-let index=0;
+const shots=[['CampOne','First fire'],['BronzeOne','Bronze Age'],['ChiefOne','Chief'],['Ring','The village'],['Mine','Deep mine'],['Council','Village council']];
+let index=1;
 const get=s=>document.querySelector(s), modal=get('dialog');
 function show(n){
- index=(n+3)%3;
+ index=(n+shots.length)%shots.length;
  for(const img of [get('.front'),get('#large')]){
  img.src='assets/'+shots[index][0]+'.png';img.alt=shots[index][1]}
- get('.rear').src='assets/'+shots[(index+1)%3][0]+'.png';
- document.querySelectorAll('output').forEach(o=>o.textContent='0'+(index+1)+' / 03 · '+shots[index][1])
+ get('.rear').src='assets/'+shots[index===1?3:(index+1)%shots.length][0]+'.png';
+ document.querySelectorAll('output').forEach(o=>o.textContent=(index<3?'I':'II')+' · '+shots[index][1])
 }
 document.querySelectorAll('.controls').forEach(c=>{
  c.firstElementChild.onclick=()=>show(index-1);c.lastElementChild.onclick=()=>show(index+1)
 });
 get('#open').onclick=get('#zoom').onclick=()=>modal.showModal();
 modal.onclick=e=>{if(e.target===modal)modal.close()};
-document.addEventListener('keydown',e=>{if(modal.open||get('.phones').getBoundingClientRect().bottom>0){
+document.addEventListener('keydown',e=>{if(modal.open||(get('.phones').getBoundingClientRect().bottom>0 && get('.phones').getBoundingClientRect().top<innerHeight)){
 if(e.key==='ArrowRight')show(index+1);if(e.key==='ArrowLeft')show(index-1)}});
-show(0)
+document.querySelectorAll('[data-shot]').forEach(b=>b.onclick=()=>{show(Number(b.dataset.shot));modal.showModal()});show(1)
 </script></html>
